@@ -19,7 +19,7 @@ public class StreamSperator extends FilterOutputStream {
 	private OutputStream currentOs;
 	
 	private int counter;
-
+	
 	
 
 //	private static final String[] tags = new String[] { "script", "style" };
@@ -63,6 +63,10 @@ public class StreamSperator extends FilterOutputStream {
 		
 		switch (b) {
 		case TAG_START:
+			if(status==Status.TAG_NAME) {
+				previousOs.write(TAG_START);
+				previousOs.write(buffer,0,tagPosition);
+			}
 			status = Status.TAG_NAME;
 			tagPosition=0;
 			break;
@@ -157,15 +161,18 @@ public class StreamSperator extends FilterOutputStream {
 				currentOs=previousOs;
 				
 			}else {
-				LOG.info("changing output stream:"+ ++counter);
+				LOG.info("changing output stream1:"+ ++counter);
+//				currentOs.flush();
 				previousOs=currentOs;
 				currentOs=os;
+				
 //				previousOs.write(']');
 //				currentOs.write('[');
 			}
 			defaultingIO=false;
 		}else {
-			LOG.info("changing output stream:"+ ++counter);
+			LOG.info("changing output stream2:"+ ++counter);
+//			currentOs.flush();
 			previousOs=currentOs;
 			currentOs=os;
 			defaultingIO=os==html;
