@@ -48,6 +48,7 @@ public class StreamSperator extends FilterOutputStream {
 	
 	private boolean defaultingIO=false;
 	private OutputStream previousOs;
+	private boolean cssStyle=false;
 	
 	public StreamSperator(OutputStream html, OutputStream js, OutputStream css) {
 		super(html);
